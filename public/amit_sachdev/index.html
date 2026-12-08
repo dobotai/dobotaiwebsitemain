@@ -79,14 +79,6 @@
   .sched tfoot td { font-weight: 700; border-top: 0; }
   .sched .amt { white-space: nowrap; }
 
-  .btn {
-    display: inline-block; background: var(--ink); color: #f8f8f8; text-decoration: none;
-    font-family: var(--sans); font-size: 15px; font-weight: 600;
-    padding: 13px 22px; border-radius: 3px; cursor: pointer;
-  }
-  .btn:hover { background: #1c2a3d; }
-  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
-  .fine { font-size: 14px; color: var(--slate); margin-top: 10px; }
 
   footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--slate); }
 
@@ -104,7 +96,6 @@
   @media print {
     body { background: #fff; font-size: 12pt; }
     .page { padding: 0; }
-    .pay-block { display: none; }
   }
 </style>
 </head>
@@ -184,7 +175,7 @@
   <li>Promises about revenue, driver numbers or an exit.</li>
 </ul>
 
-<h2 id="invest">Investment</h2>
+<h2>Investment</h2>
 <p class="price"><strong>$15,000 for the three months, billed $5,000 a month.</strong></p>
 <table class="sched">
   <thead><tr><th scope="col">Month</th><th scope="col">Amount</th><th scope="col">When</th></tr></thead>
@@ -195,16 +186,12 @@
   </tbody>
   <tfoot><tr><td>Total</td><td class="amt">$15,000</td><td></td></tr></tfoot>
 </table>
-<div class="pay-block">
-  <a class="btn pay" href="#invest">Pay month 1 ($5,000)</a>
-  <p class="fine">Checkout by Stripe. Your receipt and invoice arrive by email.</p>
-</div>
 
 <h2>Next steps</h2>
 <ol>
   <li>Send me any questions on WhatsApp.</li>
   <li>Add me to the WhatsApp group with Maestro so I can see it working before we start.</li>
-  <li>Pay month 1 above and we'll book the kickoff call.</li>
+  <li>When you're ready, I'll send the month 1 invoice and we'll book the kickoff call.</li>
 </ol>
 
 </main>
@@ -213,22 +200,5 @@
 
 </div>
 
-<script>
-  // Stripe payment link for month 1. Empty until the link exists: the button then says so instead of failing.
-  var PAY_URL = "";
-
-  document.querySelectorAll("a.pay").forEach(function (a) {
-    if (PAY_URL) {
-      a.href = PAY_URL;
-      a.addEventListener("click", function () {
-        if (window.gtag) gtag("event", "begin_checkout", { value: 5000, currency: "USD", items: [{ item_name: "Amit Sachdev month 1" }] });
-      });
-    } else {
-      a.setAttribute("aria-disabled", "true");
-      a.removeAttribute("href");
-      a.textContent = "Payment link coming soon";
-    }
-  });
-</script>
 </body>
 </html>
