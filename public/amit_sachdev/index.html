@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal for Amit Sachdev | DobotAI</title>
+<meta name="description" content="The 90-day blueprint for Amit Sachdev's agentic mobility platform, prepared by Doby Lanete, DobotAI.">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.className += " js";</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DobotAI">
+<meta property="og:title" content="Proposal for Amit Sachdev | DobotAI">
+<meta property="og:description" content="The 90-day blueprint for your agentic mobility platform.">
+<link rel="icon" type="image/png" href="/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F0VYER78MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F0VYER78MK');
+</script>
+<style>
+  :root {
+    --paper: #f3f2ed;
+    --smoke: #f8f8f8;
+    --alice: #f1f7fb;
+    --ghost: #f4eff5;
+    --ink: #0f1825;
+    --ink-2: #44525f;
+    --slate: #7e8893;
+    --sky: #38c8f8;
+    --sky-deep: #0d94c6;
+    --line: rgba(15, 24, 37, 0.13);
+    --line-2: rgba(15, 24, 37, 0.32);
+    --display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--display); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(56, 200, 248, 0.35); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 3px; }
+  strong { font-weight: 600; }
+  p { margin: 0 0 14px; }
+
+  .wrap { max-width: 1112px; margin: 0 auto; padding: 0 24px; }
+  .lab {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate);
+  }
+  .display {
+    font-family: var(--display); font-variation-settings: "wdth" 76; font-weight: 800;
+    text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.98; margin: 0;
+  }
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10; background: rgba(243, 242, 237, 0.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 22px; }
+  .lockup .glyph { height: 1.45em; width: auto; }
+  .lockup .word { height: 0.74em; width: auto; filter: brightness(0); }
+  .bar .for { flex: 1; text-align: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--ink); color: var(--smoke); text-decoration: none; border: 0;
+    font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 14px 24px; border-radius: 2px; cursor: pointer; white-space: nowrap;
+    transition: transform 0.2s var(--ease), background 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); background: #1c2a3d; }
+  .btn.sm { padding: 10px 18px; font-size: 14px; }
+  .btn.light { background: var(--smoke); color: var(--ink); }
+  .btn.light:hover { background: #ffffff; }
+  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .ulink {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-2); text-decoration: none; border-bottom: 2px solid var(--sky); padding-bottom: 3px;
+  }
+
+  /* hero */
+  .hero {
+    position: relative; border-bottom: 1px solid var(--line);
+    background-image:
+      linear-gradient(to right, transparent calc(25% - 0.5px), var(--line) calc(25% - 0.5px), var(--line) calc(25% + 0.5px), transparent calc(25% + 0.5px)),
+      linear-gradient(to right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+      linear-gradient(to right, transparent calc(75% - 0.5px), var(--line) calc(75% - 0.5px), var(--line) calc(75% + 0.5px), transparent calc(75% + 0.5px));
+    background-size: 100% 100%; background-repeat: no-repeat;
+  }
+  .hero .wrap { padding-top: 96px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 96px); margin: 22px 0 28px; }
+  .mark { position: relative; color: var(--sky-deep); white-space: nowrap; }
+  .mark svg { position: absolute; left: -4%; top: -8%; width: 108%; height: 112%; pointer-events: none; overflow: visible; }
+  .mark path { fill: none; stroke: var(--sky); stroke-width: 3; stroke-linecap: round; }
+  .hero .lede { max-width: 640px; font-size: 19px; color: var(--ink-2); }
+  .facts {
+    display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .facts div { padding: 18px 16px 18px 0; }
+  .facts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .facts b { display: block; font-variation-settings: "wdth" 76; font-weight: 800; font-size: 30px; line-height: 1; margin-bottom: 6px; text-transform: uppercase; }
+  .actions { display: flex; align-items: center; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+
+  /* sections */
+  section { border-bottom: 1px solid var(--line); }
+  section .wrap { padding-top: 96px; padding-bottom: 96px; }
+  .alice { background: var(--alice); }
+  .ghost { background: var(--ghost); }
+  .row { display: grid; grid-template-columns: 210px 1fr; gap: 0 32px; }
+  .row > .lab { padding-top: 10px; }
+  h2.display { font-size: clamp(34px, 4.6vw, 56px); margin-bottom: 28px; max-width: 860px; }
+  h3 { font-family: var(--display); font-size: 19px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .body { max-width: 720px; color: var(--ink-2); }
+  .body strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 40px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--ink);
+    background: var(--smoke); border: 1px solid var(--line); padding: 7px 12px; border-radius: 2px;
+  }
+
+  .flow { margin: 0 0 28px; }
+  .flow .lab { margin-bottom: 10px; display: block; }
+  .flow ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .flow li {
+    position: relative; background: var(--smoke); border: 1px solid var(--line); padding: 16px 18px;
+    font-size: 15px; line-height: 1.4; min-height: 84px; display: flex; align-items: center;
+  }
+  .flow li + li { margin-left: 28px; }
+  .flow li + li::before {
+    content: ""; position: absolute; left: -28px; top: 50%; width: 28px; height: 1px; background: var(--line-2);
+  }
+  .flow li + li::after {
+    content: ""; position: absolute; left: -7px; top: calc(50% - 4px); border: 4px solid transparent; border-left: 6px solid var(--ink-2); border-right: 0;
+  }
+  .flow.bad li:first-child { border-color: var(--ink); }
+  .flow.good li { background: #ffffff; }
+  .flow.good li:last-child { border-color: var(--sky); box-shadow: inset 0 -3px 0 var(--sky); }
+  .note { font-size: 15px; color: var(--ink-2); max-width: 720px; margin: 0 0 48px; }
+
+  .questions { list-style: none; padding: 0; margin: 10px 0 36px; counter-reset: q; border-top: 1px solid var(--line); }
+  .questions li {
+    counter-increment: q; display: grid; grid-template-columns: 56px 1fr; gap: 0 12px;
+    padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 20px; line-height: 1.35; font-weight: 500;
+  }
+  .questions li::before { content: "0" counter(q); font-family: var(--mono); font-size: 13px; color: var(--sky-deep); padding-top: 5px; }
+
+  .statement { font-size: clamp(40px, 6vw, 76px); max-width: 980px; margin-bottom: 32px; }
+  .under { background: linear-gradient(transparent 82%, var(--sky) 82%, var(--sky) 94%, transparent 94%); }
+
+  /* sides */
+  .sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 40px; }
+  .side { background: var(--smoke); border: 1px solid var(--line); padding: 20px; }
+  .side h3 { margin-bottom: 4px; }
+  .side .lab { font-size: 10px; }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
+  .stages div { padding: 16px 14px 0 0; }
+  .stages div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+  .stages b { display: block; font-family: var(--mono); font-size: 12px; color: var(--sky-deep); margin-bottom: 6px; letter-spacing: 0.08em; }
+  .stages span { font-size: 15px; line-height: 1.4; display: block; }
+
+  /* timeline */
+  .tl { margin: 8px 0 48px; }
+  .tl-grid { display: grid; grid-template-columns: repeat(13, 1fr); }
+  .tl-month { padding: 0 0 10px; border-bottom: 2px solid var(--ink); }
+  .tl-month.m1 { grid-column: 1 / 5; }
+  .tl-month.m2 { grid-column: 5 / 14; padding-left: 10px; }
+  .tl-seg {
+    margin-top: 10px; padding: 12px 10px; font-size: 13px; font-weight: 600; line-height: 1.25;
+    background: var(--smoke); border: 1px solid var(--line); min-height: 62px;
+  }
+  .tl-seg + .tl-seg { margin-left: 4px; }
+  .tl-seg.audit { background: var(--ink); color: var(--smoke); border-color: var(--ink); }
+  .tl-seg .lab { display: block; font-size: 10px; margin-bottom: 4px; }
+  .tl-seg.audit .lab { color: #9fb0c0; }
+  .s1 { grid-column: 1 / 3; } .s2 { grid-column: 3 / 4; } .s3 { grid-column: 4 / 5; }
+  .s4 { grid-column: 5 / 7; } .s5 { grid-column: 7 / 12; } .s6 { grid-column: 12 / 14; }
+  .tl-weeks { margin-top: 8px; }
+  .tl-weeks span { font-family: var(--mono); font-size: 10px; color: var(--slate); text-align: center; }
+  .tl-check { grid-column: 4 / 5; position: relative; height: 34px; }
+  .tl-check::before { content: ""; position: absolute; right: 0; top: 0; width: 1px; height: 18px; background: var(--sky-deep); }
+  .tl-check span { position: absolute; right: -4px; top: 18px; white-space: nowrap; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sky-deep); transform: translateX(50%); }
+
+  .phases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .phase { background: var(--smoke); border: 1px solid var(--line); padding: 24px; }
+  .phase .lab { display: block; margin-bottom: 8px; }
+  .phase p { font-size: 15.5px; color: var(--ink-2); margin: 0; }
+  .phase.audit { border-top: 3px solid var(--ink); }
+  .phase.build { border-top: 3px solid var(--sky); }
+
+  /* deliverables */
+  .gets { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; counter-reset: g; }
+  .gets li { counter-increment: g; display: grid; grid-template-columns: 40px 1fr; padding: 18px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+  .gets li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--sky-deep); padding-top: 4px; }
+  .gets strong { color: var(--ink); display: block; font-size: 17px; }
+
+  /* investment */
+  .invest { background: var(--ink); color: var(--smoke); }
+  .invest .lab { color: #9fb0c0; }
+  .invest .price { font-size: clamp(72px, 12vw, 160px); line-height: 0.9; margin: 8px 0 10px; }
+  .invest .sub { font-size: 19px; color: #c9d3dc; margin-bottom: 40px; }
+  .sched { border-top: 1px solid rgba(248, 248, 248, 0.18); margin-bottom: 36px; }
+  .sched > div {
+    display: grid; grid-template-columns: 140px 140px 1fr auto; align-items: center; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid rgba(248, 248, 248, 0.18);
+  }
+  .sched .m { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9fb0c0; }
+  .sched .amt { font-variation-settings: "wdth" 76; font-weight: 800; font-size: 28px; }
+  .sched .when { color: #c9d3dc; font-size: 15px; }
+  .secure { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9fb0c0; margin-top: 12px; }
+  .guarantee {
+    margin-top: 56px; border: 1px solid rgba(56, 200, 248, 0.5); padding: 28px 32px;
+    display: grid; grid-template-columns: 170px 1fr; gap: 0 32px; align-items: start;
+  }
+  .guarantee .lab { color: var(--sky); padding-top: 4px; }
+  .guarantee p { font-size: 20px; line-height: 1.45; margin: 0; color: var(--smoke); }
+
+  /* scope */
+  .scope { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 12px; margin-top: 8px; align-items: start; }
+  .scope > div { background: var(--smoke); border: 1px solid var(--line); padding: 24px; }
+  .scope p, .scope li { font-size: 15.5px; color: var(--ink-2); }
+  .scope ul { margin: 0; padding: 0; list-style: none; }
+  .scope li { padding: 8px 0 8px 18px; position: relative; border-top: 1px solid var(--line); line-height: 1.45; }
+  .scope li:first-child { border-top: 0; padding-top: 0; }
+  .scope li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 1px; background: var(--ink-2); }
+  .scope li:first-child::before { top: 8px; }
+  .scope .out { border-top: 3px solid var(--ink); }
+
+  /* steps */
+  .steps { list-style: none; padding: 0; margin: 8px 0 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: s; }
+  .steps li { counter-increment: s; background: #ffffff; border: 1px solid var(--line); padding: 24px; font-size: 16px; color: var(--ink-2); }
+  .steps li::before { content: counter(s); display: block; font-variation-settings: "wdth" 76; font-weight: 800; font-size: 44px; line-height: 1; color: var(--ink); margin-bottom: 14px; }
+
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; }
+
+  .js .rise { opacity: 0; transform: translateY(18px); }
+  .js .rise.rise-in { opacity: 1; transform: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+
+  @media (max-width: 900px) {
+    .row, .guarantee { grid-template-columns: 1fr; }
+    .row > .lab { padding: 0 0 14px; }
+    .guarantee .lab { padding-bottom: 10px; }
+    .bar .for { display: none; }
+    .hero { background-image: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .flow ol { grid-template-columns: 1fr; }
+    .flow li + li { margin-left: 0; margin-top: 22px; }
+    .flow li + li::before { left: 50%; top: -22px; width: 1px; height: 22px; }
+    .flow li + li::after { left: calc(50% - 4px); top: -7px; border: 4px solid transparent; border-top: 6px solid var(--ink-2); border-bottom: 0; }
+    .flow li { min-height: 0; }
+    .sides, .phases, .gets, .scope, .steps { grid-template-columns: 1fr; }
+    .stages { grid-template-columns: 1fr; border-top: 0; }
+    .stages div, .stages div + div { padding: 12px 0; border-left: 0; border-top: 1px solid var(--line); }
+    .tl { display: none; }
+    .sched > div { grid-template-columns: 1fr auto; }
+    .sched .when { grid-column: 1 / -1; }
+    .sched .pay-cell { grid-column: 1 / -1; }
+    section .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .hero .wrap { padding-top: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rise { opacity: 1; transform: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="lockup" href="https://www.dobotai.com/" aria-label="DobotAI home">
+      <img class="glyph" src="/brand/logo.png" alt="">
+      <img class="word" src="/brand/wordmark.png" alt="DobotAI">
+    </a>
+    <span class="lab for">Proposal for Amit Sachdev</span>
+    <a class="btn sm" href="#invest">Start month 1</a>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="lab">Proposal &middot; December 8, 2026 &middot; Prepared by Doby Lanete, DobotAI</span>
+    <h1 class="display">The <span class="mark">blueprint<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 34 C 18 10, 120 2, 186 14 C 204 20, 196 46, 150 54 C 96 62, 16 58, 8 40 C 4 30, 30 22, 52 20"/></svg></span> for your agentic mobility platform.</h1>
+    <p class="lede">Amit, you have the pieces, the builders and the network. This is the 90-day plan to put every side of the platform on one page, decide where agents belong and where people stay, and get your team building the first systems from it.</p>
+    <div class="facts">
+      <div><b>90 days</b><span class="lab">One engagement</span></div>
+      <div><b>13</b><span class="lab">Weekly 1on1 sessions</span></div>
+      <div><b>$5,000</b><span class="lab">A month, $15,000 total</span></div>
+      <div><b>Month 1</b><span class="lab">Guarantee checkpoint</span></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#invest">Start month 1 &middot; $5,000</a>
+      <a class="ulink" href="#told">First: what you told me</a>
+    </div>
+  </div>
+</div>
+
+<section class="alice" id="told">
+  <div class="wrap row">
+    <span class="lab">01 &middot; What you told me</span>
+    <div>
+      <h2 class="display rise">You've built the pieces and now need the blueprint.</h2>
+      <div class="body rise">
+        <p>The ride-hailing side runs on a white-label app plugged into LINE, with an admin side for driver profiles and OTA connections, a PWA driver app, a PWA rider app, and a concierge agent that lets hotel guests book rides and bill them to the room. Maestro already runs workflows inside WhatsApp and LINE group chats, and you have builders on your side.</p>
+      </div>
+      <div class="chips rise" aria-label="What is already built">
+        <span class="chip">White-label ride-hailing on LINE</span>
+        <span class="chip">Admin side + OTA connections</span>
+        <span class="chip">PWA driver app</span>
+        <span class="chip">PWA rider app</span>
+        <span class="chip">Hotel concierge agent + room billing</span>
+        <span class="chip">Maestro on WhatsApp and LINE</span>
+        <span class="chip">Your own builders</span>
+      </div>
+
+      <div class="flow bad rise">
+        <span class="lab">The market today</span>
+        <ol>
+          <li>Grab takes 40 to 50 percent commission</li>
+          <li>Drivers take home too little to pay off their vehicle loans</li>
+          <li>Lenders wait longer to get paid</li>
+          <li>Dealers can't move their newer models</li>
+        </ol>
+      </div>
+      <div class="flow good rise">
+        <span class="lab">Your model</span>
+        <ol>
+          <li>A low booking fee</li>
+          <li>Drivers keep more of every ride</li>
+          <li>Hotels and malls earn a share for the traffic they already have</li>
+          <li>Riders pay less</li>
+        </ol>
+      </div>
+      <p class="note rise">The Honda dealer with two lenders sitting in his shop showed you where it goes next: a lender agent and a dealer agent that can finance a bike off a driver's projected earnings while the bike is still on the floor.</p>
+
+      <h3 class="rise">The questions an architect answers before any contractor starts</h3>
+      <ol class="questions rise">
+        <li>Which steps need an agent, and which should stay with a person who builds the relationship?</li>
+        <li>How do the driver, concierge, lender and dealer agents hand off to each other across LINE, WhatsApp, and whatever each hotel uses internally?</li>
+        <li>When you or a salesperson walks into a hotel, a lender, or a dealership, what is the exact onboarding procedure?</li>
+        <li>What does each side need to keep using the platform once they're on it?</li>
+      </ol>
+      <div class="body rise"><p>You also said the system is what gets acquired, so every procedure in the blueprint is written to run without you in the room.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <span class="lab">02 &middot; The outcome</span>
+    <div>
+      <p class="display statement rise">In 90 days, every side of the platform is on <span class="under">one page.</span></p>
+      <div class="body rise">
+        <p>It's drawn, understood, and broken into the action items your builders work from. You'll know which 3 to 5 systems to build first and in what order, and your team will be building them with me reviewing the work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ghost">
+  <div class="wrap row">
+    <span class="lab">03 &middot; What we map</span>
+    <div>
+      <h2 class="display rise">Every side of the platform, end to end.</h2>
+      <div class="sides rise">
+        <div class="side"><h3>Riders and hotel guests</h3><span class="lab">WhatsApp &middot; PWA rider app</span></div>
+        <div class="side"><h3>Drivers</h3><span class="lab">LINE &middot; PWA driver app</span></div>
+        <div class="side"><h3>Hotels and malls</h3><span class="lab">Concierge agent &middot; room billing</span></div>
+        <div class="side"><h3>Lenders</h3><span class="lab">Lender agent &middot; driver financing</span></div>
+        <div class="side"><h3>Dealers</h3><span class="lab">Dealer agent &middot; vehicle sales</span></div>
+        <div class="side"><h3>OTAs</h3><span class="lab">Admin side connections</span></div>
+      </div>
+      <h3 class="rise">For each side, we draw</h3>
+      <div class="stages rise">
+        <div><b>01 FIND</b><span>How they find you</span></div>
+        <div><b>02 ONBOARD</b><span>How they're sold and onboarded</span></div>
+        <div><b>03 RIDE</b><span>What happens on every ride or booking</span></div>
+        <div><b>04 MONEY</b><span>Booking fees, the hotel share, room billing, loan repayment</span></div>
+        <div><b>05 STAY</b><span>What keeps them on the platform</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap row">
+    <span class="lab">04 &middot; How the 90 days run</span>
+    <div>
+      <h2 class="display rise">Month 1 is the audit. Months 2 and 3 put it into the build.</h2>
+      <div class="body rise"><p>This is my AI Native Business Transformation program, run one-on-one for your platform.</p></div>
+
+      <div class="tl rise" aria-hidden="true">
+        <div class="tl-grid">
+          <div class="tl-month m1"><span class="lab">Month 1 &middot; The audit</span></div>
+          <div class="tl-month m2"><span class="lab">Months 2 and 3 &middot; Build it with your team</span></div>
+          <div class="tl-seg audit s1"><span class="lab">Wk 1-2</span>Map the business</div>
+          <div class="tl-seg audit s2"><span class="lab">Wk 3</span>Find the gaps</div>
+          <div class="tl-seg audit s3"><span class="lab">Wk 4</span>Signal Systems</div>
+          <div class="tl-seg s4"><span class="lab">Wk 5-6</span>Lay the foundation</div>
+          <div class="tl-seg s5"><span class="lab">Wk 7-11</span>Build the Signal Systems</div>
+          <div class="tl-seg s6"><span class="lab">Wk 12-13</span>Hand it off</div>
+          <div class="tl-check"><span>Guarantee checkpoint</span></div>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div class="phase audit rise"><span class="lab">Weeks 1 and 2</span><h3>Map the business</h3><p>I map every side of the platform end to end, the way it's laid out above. You'll be heavily involved for these two weeks, because the map is only as good as what we get out of your head and into it.</p></div>
+        <div class="phase audit rise"><span class="lab">Week 3</span><h3>Find the gaps</h3><p>We mark every place where a step waits on a person, where the same data gets retyped between LINE, WhatsApp, the white-label admin and the OTAs, and where the business stops if you stop. Each gap gets a cost so we fix the expensive ones first.</p></div>
+        <div class="phase audit rise"><span class="lab">Week 4</span><h3>Pick your Signal Systems and write the roadmap</h3><p>For every step on the map we decide whether a person, an automation, or an agent handles it, and if it's an agent, which one, on which channel, and who it hands off to. Then we pick the 3 to 5 Signal Systems that matter most and write the 90-day roadmap: build order, owner, and what "done" means for each.</p></div>
+        <div class="phase build rise"><span class="lab">Weeks 5 and 6</span><h3>Lay the foundation</h3><p>Each side gets one system of record, and each onboarding procedure (hotel, driver, lender, dealer) gets written down so a salesperson or an agent can follow it without you.</p></div>
+        <div class="phase build rise"><span class="lab">Weeks 7 to 11</span><h3>Build the Signal Systems</h3><p>Your builders build in roadmap order. I brief them on each system, review what they ship against its "done" line, and make sure a person approves anything that moves money or commits a partner before an agent runs it alone.</p></div>
+        <div class="phase build rise"><span class="lab">Weeks 12 and 13</span><h3>Hand it off</h3><p>Every system gets an owner and one number to watch, we re-map the business to find the next bottleneck, and you leave with the plan for the next 90 days.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alice">
+  <div class="wrap row">
+    <span class="lab">05 &middot; What you get</span>
+    <div>
+      <h2 class="display rise">The blueprint, and the help to build from it.</h2>
+      <ol class="gets rise">
+        <li><div><strong>The blueprint</strong>The full operations map of the platform in Lucid, with every side and every handoff on one page.</div></li>
+        <li><div><strong>The agent map</strong>Each agent's job, channel, data and handoffs, with the human step beside it.</div></li>
+        <li><div><strong>Onboarding playbooks</strong>For hotels, drivers, lenders and dealers, so whoever walks in the door knows exactly how to onboard them.</div></li>
+        <li><div><strong>Your 3 to 5 Signal Systems</strong>With build briefs your builders can work from.</div></li>
+        <li><div><strong>The 90-day roadmap</strong>Build order, owners and "done" lines.</div></li>
+        <li><div><strong>A weekly 1on1 working session with me</strong>For all 13 weeks, scheduled for Bangkok time.</div></li>
+        <li><div><strong>Working sessions with your builders</strong>Whenever a system is being scoped or reviewed.</div></li>
+        <li><div><strong>A shared WhatsApp group</strong>With me, between calls.</div></li>
+        <li><div><strong>The AI Native Business Transformation program</strong>The course modules, the weekly group call and the community, starting with the January cohort.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="invest" id="invest">
+  <div class="wrap row">
+    <span class="lab">06 &middot; Investment</span>
+    <div>
+      <p class="display price rise">$15,000</p>
+      <p class="sub rise">For the three months, billed $5,000 a month. The first payment starts the engagement.</p>
+      <div class="sched rise">
+        <div>
+          <span class="m">Month 1</span><span class="amt">$5,000</span>
+          <span class="when">Paid now to start. Kickoff call booked on WhatsApp.</span>
+          <span class="pay-cell"><a class="btn light pay" href="#invest">Pay month 1 &middot; $5,000</a></span>
+        </div>
+        <div>
+          <span class="m">Month 2</span><span class="amt">$5,000</span>
+          <span class="when">Invoiced at the start of month 2.</span><span></span>
+        </div>
+        <div>
+          <span class="m">Month 3</span><span class="amt">$5,000</span>
+          <span class="when">Invoiced at the start of month 3.</span><span></span>
+        </div>
+      </div>
+      <p class="secure rise">Secure checkout by Stripe &middot; Your invoice arrives by email</p>
+      <div class="guarantee rise">
+        <span class="lab">The guarantee</span>
+        <p>If you do the month 1 work and take every 1on1 call, and at the end of month 1 you don't have your Signal Systems picked and your roadmap written, I refund everything you've paid and you owe nothing more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap row">
+    <span class="lab">07 &middot; Scope</span>
+    <div>
+      <h2 class="display rise">What DobotAI can actually do for you.</h2>
+      <div class="body rise"><p>So the scope is clear before you decide:</p></div>
+      <div class="scope rise">
+        <div>
+          <h3>I design the machine</h3>
+          <p>That means operations and systems architecture: the map, which steps get an agent and which stay with a person, how the agents and channels connect, what data each one needs, the onboarding procedures, the build briefs, and reviewing the builds with your team.</p>
+        </div>
+        <div>
+          <h3>The domain knowledge stays yours</h3>
+          <p>The mobility market, your hotel, OTA, lender and dealer relationships, pricing and the revenue split all come from you, and I structure that knowledge into the system.</p>
+          <p>The platform stays on your stack (Hermes, LINE, WhatsApp and the white-label app), and the blueprint is tool-neutral, so you can switch models or add Zalo or KakaoTalk later.</p>
+        </div>
+        <div class="out">
+          <h3>What this does not include</h3>
+          <ul>
+            <li>Writing the platform's production code. Your builders build. If you want our engineering partners to build a piece, we scope and price that separately.</li>
+            <li>The logistics side and Maestro's consulting clients. These 90 days cover the mobility platform.</li>
+            <li>Legal, licensing or lending-compliance advice. Driver financing and room billing need your counsel's sign-off, and I design the approval steps around it.</li>
+            <li>Fundraising, investor or acquisition advice.</li>
+            <li>Selling to or negotiating with hotels, lenders, dealers or LINE on your behalf.</li>
+            <li>A guarantee of revenue, driver numbers or an exit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alice">
+  <div class="wrap row">
+    <span class="lab">08 &middot; Next steps</span>
+    <div>
+      <h2 class="display rise">Three steps to kickoff.</h2>
+      <ol class="steps rise">
+        <li>Look this over and send me any questions on WhatsApp.</li>
+        <li>Add me to the WhatsApp group with Maestro so I can see it working before we start.</li>
+        <li>Pay month 1 below, and we'll book the kickoff call.</li>
+      </ol>
+      <div class="actions rise">
+        <a class="btn pay" href="#invest">Pay month 1 &middot; $5,000</a>
+        <span class="lab">Doby Lanete &middot; DobotAI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="lockup" href="https://www.dobotai.com/" aria-label="DobotAI home" style="font-size:18px">
+      <img class="glyph" src="/brand/logo.png" alt="">
+      <img class="word" src="/brand/wordmark.png" alt="DobotAI">
+    </a>
+    <span class="lab">Prepared for Amit Sachdev &middot; December 8, 2026 &middot; Confidential</span>
+  </div>
+</footer>
+
+<script>
+  // Stripe payment link for month 1. Empty until the link exists: the buttons then say so instead of failing.
+  var PAY_URL = "";
+
+  document.querySelectorAll("a.pay").forEach(function (a) {
+    if (PAY_URL) {
+      a.href = PAY_URL;
+      a.addEventListener("click", function () {
+        if (window.gtag) gtag("event", "begin_checkout", { value: 5000, currency: "USD", items: [{ item_name: "Amit Sachdev month 1" }] });
+      });
+    } else {
+      a.setAttribute("aria-disabled", "true");
+      a.removeAttribute("href");
+      a.textContent = "Payment link coming soon";
+    }
+  });
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var items = document.querySelectorAll(".rise");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("rise-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".rise").forEach(function (el) { el.classList.remove("rise"); });
+  }
+</script>
+</body>
+</html>
